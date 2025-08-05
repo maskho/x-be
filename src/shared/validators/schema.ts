@@ -1,6 +1,6 @@
 import Ajv, { AnySchema, ErrorObject } from 'ajv';
 import addFormats from 'ajv-formats';
-import { Request, Response } from 'express';
+import { Request, Response } from 'ultimate-express';
 
 interface IValidationResponse {
     valid: boolean | Promise<unknown>;

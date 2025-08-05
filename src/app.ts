@@ -1,7 +1,7 @@
 import cors from 'cors';
-import express from 'express';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { RateLimitRequestHandler } from 'express-rate-limit';
 import helmet from 'helmet';
+import express from 'ultimate-express';
 
 import { initDatabase, initializeTypesCast, runMigrations, runSeeds } from './data-access';
 import { loadRoutes } from './endpoints';
@@ -34,7 +34,7 @@ const options: cors.CorsOptions = {
     optionsSuccessStatus: 204,
 };
 
-const limiter = rateLimit({
+const limiter: RateLimitRequestHandler = rateLimit({
     windowMs: 60 * 1000, // 1 minute
     max: 300,
     message: `Too many requests`,

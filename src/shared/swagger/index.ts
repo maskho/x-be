@@ -1,5 +1,5 @@
-import { Express, NextFunction, Request, Response } from 'express';
 import swaggerUi from 'swagger-ui-express';
+import { Express, NextFunction, Request, Response } from 'ultimate-express';
 
 import mobileSwaggerDocument from './mobile-docs';
 

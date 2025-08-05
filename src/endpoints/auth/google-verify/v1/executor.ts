@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Request, Response } from 'ultimate-express';
 
 import { IExecutorResponse } from '../../../../shared/interfaces/executor-response';
 

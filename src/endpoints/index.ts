@@ -1,9 +1,9 @@
 import * as Sentry from '@sentry/node';
-import { Application, Express, NextFunction, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import fs from 'fs';
 import klawSync from 'klaw-sync';
 import path from 'path';
+import { Application, Express, NextFunction, Request, Response } from 'ultimate-express';
 
 import { AuthLevel } from '../shared/enums/auth-level';
 import { ErrorCode } from '../shared/enums/error-codes';
