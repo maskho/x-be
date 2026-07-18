@@ -13,7 +13,7 @@ import { logger } from './utils/logger';
 
 const app = express();
 const host = process.env.SERVER_HOST || process.env.host;
-const port = process.env.SERVER_PORT || 3001;
+const port = Number(process.env.SERVER_PORT) || 3001;
 const env = process.env.NODE_ENV;
 
 const options: cors.CorsOptions = {
