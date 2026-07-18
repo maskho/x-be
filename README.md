@@ -1,10 +1,11 @@
 # Node-Express-TypeScript Starter
 
-A clean and modern boilerplate for building scalable and maintainable Node.js applications using Express and TypeScript. This starter project includes tools for linting, formatting, and enforcing code quality standards.
+A clean and modern boilerplate for building scalable and maintainable Node.js applications using µExpress and TypeScript. This starter project includes tools for linting, formatting, and enforcing code quality standards.
 
 ## Features
 
 - **Express.js**: A minimalist web framework for building robust APIs.`
+- **µExpress / Ultimate Express**: Fastest http server with full Express compatibility, based on µWebSockets.
 - **TypeScript**: Type-safe development with modern JavaScript features.
 - **ESLint + Prettier**: Ensures consistent code style and best practices.
 - **Husky**: Pre-commit hooks for linting, building, and testing.
@@ -127,8 +128,8 @@ node-express-typescript-starter/
 
 ## Requirements
 
-- Node.js >= 22.13
-- npm >= 10
+- Node.js >= 24 (see `.nvmrc`)
+- npm >= 11
 
 ## Contributing
 

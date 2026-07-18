@@ -1,5 +1,5 @@
-import { Express, NextFunction, Request, Response } from 'express';
 import swaggerUi from 'swagger-ui-express';
+import express, { NextFunction, Request, Response } from 'ultimate-express';
 
 import mobileSwaggerDocument from './mobile-docs';
 
@@ -18,7 +18,7 @@ const passwordProtected = (username: string, password: string) => {
     };
 };
 
-export const configureSwaggerDocs = (app: Express) => {
+export const configureSwaggerDocs = (app: ReturnType<typeof express>) => {
     if (process.env.NODE_ENV !== `STG` && process.env.NODE_ENV !== `PROD`) {
         app.use(
             `/mobile-api-docs`,

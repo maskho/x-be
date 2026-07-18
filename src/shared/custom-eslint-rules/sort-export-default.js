@@ -22,7 +22,7 @@ module.exports = {
                             fix(fixer) {
                                 const sortedProps = sortedKeys
                                     .map((key) => properties.find((prop) => prop.key.name === key))
-                                    .map((prop) => context.getSourceCode().getText(prop));
+                                    .map((prop) => context.sourceCode.getText(prop));
                                 return fixer.replaceText(node.declaration, `{ ${sortedProps.join(', ')} }`);
                             },
                         });

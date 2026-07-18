@@ -3,7 +3,6 @@ import tsPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import eslintPluginSimpleImportSort from 'eslint-plugin-simple-import-sort';
-import eslintPluginSortExports from 'eslint-plugin-sort-exports';
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
 
@@ -32,7 +31,6 @@ export default [
                 },
             },
             'simple-import-sort': eslintPluginSimpleImportSort,
-            'sort-exports': eslintPluginSortExports,
             unicorn: eslintPluginUnicorn,
         },
         rules: {
@@ -61,12 +59,6 @@ export default [
             quotes: [`error`, `backtick`],
             'simple-import-sort/exports': `error`,
             'simple-import-sort/imports': `error`,
-            'sort-exports/sort-exports': [
-                `error`,
-                {
-                    sortDir: `asc`,
-                },
-            ],
             'custom-sort-export-default/sort-export-default': 'error',
             'unicorn/filename-case': [
                 `error`,

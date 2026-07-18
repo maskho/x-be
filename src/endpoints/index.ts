@@ -1,9 +1,9 @@
 import * as Sentry from '@sentry/node';
-import { Application, Express, NextFunction, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import fs from 'fs';
 import klawSync from 'klaw-sync';
 import path from 'path';
+import express, { Application, NextFunction, Request, Response } from 'ultimate-express';
 
 import { AuthLevel } from '../shared/enums/auth-level';
 import { ErrorCode } from '../shared/enums/error-codes';
@@ -193,7 +193,7 @@ const autoLoad = (dirPath: string): IHandler[] => {
     return handlers.sort((x, y) => x.weight - y.weight);
 };
 
-export const loadRoutes = (server: Express): void => {
+export const loadRoutes = (server: ReturnType<typeof express>): void => {
     const routes: IRoute[] = load();
     routes.forEach((route) => {
         const authCallback = getAuthCallback(route.authLevel);

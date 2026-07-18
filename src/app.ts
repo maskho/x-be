@@ -1,7 +1,7 @@
 import cors from 'cors';
-import express from 'express';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { RateLimitRequestHandler } from 'express-rate-limit';
 import helmet from 'helmet';
+import express from 'ultimate-express';
 
 import { initDatabase, initializeTypesCast, runMigrations, runSeeds } from './data-access';
 import { loadRoutes } from './endpoints';
@@ -13,7 +13,7 @@ import { logger } from './utils/logger';
 
 const app = express();
 const host = process.env.SERVER_HOST || process.env.host;
-const port = process.env.SERVER_PORT || 3001;
+const port = Number(process.env.SERVER_PORT) || 3001;
 const env = process.env.NODE_ENV;
 
 const options: cors.CorsOptions = {
@@ -34,7 +34,7 @@ const options: cors.CorsOptions = {
     optionsSuccessStatus: 204,
 };
 
-const limiter = rateLimit({
+const limiter: RateLimitRequestHandler = rateLimit({
     windowMs: 60 * 1000, // 1 minute
     max: 300,
     message: `Too many requests`,

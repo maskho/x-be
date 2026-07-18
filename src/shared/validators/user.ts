@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'ultimate-express';
 
 import { User } from '../../data-access/models/user';
 import repositories from '../../data-access/repositories';
