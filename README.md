@@ -128,8 +128,8 @@ node-express-typescript-starter/
 
 ## Requirements
 
-- Node.js >= 22.18.0
-- npm >= 10.9.3
+- Node.js >= 24 (see `.nvmrc`)
+- npm >= 11
 
 ## Contributing
 
